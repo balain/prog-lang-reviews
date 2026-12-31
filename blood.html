@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Hello, New World #2: Blood</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+    <style type="text/css">:root{color-scheme:light dark}
+  body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1{line-height:1.2}
+  pre{overflow-x:auto;padding:.8rem 1rem;border-radius:6px;background:rgba(127,127,127,.12);font-size:.9em;line-height:1.45}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid rgba(127,127,127,.35);padding:.4rem .6rem;text-align:left;vertical-align:top}
+  a{color:#2a6fd6}
+  </style>
+</head>
+<body>
+<h1 id="hello-new-world-2-blood">Hello, New World #2: Blood</h1>
+<p>Dec 31, 2026 · @John</p>
+<p>Blood is a new general-purpose language that compiles to native code
+and WebAssembly, and makes every function say which outside services it
+uses, so tests can swap them out. This is the second issue of the
+series, planned for Friday, January 15, 2027.</p>
+<h2 id="the-idea">The idea</h2>
+<p>In Blood, a function’s signature lists the services it touches, such
+as the file system or the clock, with <code>needs { ... }</code>, and
+the errors it can raise, with <code>fails { ... }</code>. A test then
+wraps the code in <code>provide { ... }</code> to hand it an in-memory
+file system, a fixed clock or a simulated disk that fails on cue, and
+the compiler wires those calls at compile time. The same library ships a
+model checker, <code>verify</code>, that tries every reachable state of
+a small model and shows the shortest path to a broken rule.</p>
+<h2 id="fact-box">Fact box</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Fact</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Creator</td>
+<td>Anomaly (the project’s own site credits the company, not named
+people)</td>
+</tr>
+<tr class="even">
+<td>First public</td>
+<td>Repository created December 12, 2026 (seen on GitHub when the plan
+was written); v0.0.19, the first public pre-alpha release, tagged
+December 22, 2026</td>
+</tr>
+<tr class="odd">
+<td>Latest release</td>
+<td>v0.0.28, tagged December 30, 2026; latest code change December 31,
+2026</td>
+</tr>
+<tr class="even">
+<td>License</td>
+<td>MIT (LICENSE file, copyright 2026 Anomaly)</td>
+</tr>
+<tr class="odd">
+<td>Status</td>
+<td>Early pre-alpha, with no backward compatibility before 1.0; its own
+cryptography and TLS are unaudited</td>
+</tr>
+<tr class="even">
+<td>How it runs</td>
+<td>Self-hosting compiler to native code and WebAssembly; macOS 15+ on
+Apple Silicon, Linux x86-64 and arm64 (glibc 2.27+, Clang 16+), Windows
+10/11 experimental</td>
+</tr>
+<tr class="odd">
+<td>Try it</td>
+<td>Install script only; no online playground found</td>
+</tr>
+<tr class="even">
+<td>Links</td>
+<td><a href="https://blood-lang.org">Website</a> · <a
+href="https://github.com/anomalyco/blood">Repository</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-tour">Code tour</h2>
+<p>Hello world, adapted from the official starter
+<code>hello.blood</code>. Even printing is a service, so
+<code>main</code> lists <code>std.sys.Stdio</code> and passes on an I/O
+error with <code>?</code>.</p>
+<pre><code>namespace hello
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;Hello, New World!\n&quot;)?
+}</code></pre>
+<p>Output:</p>
+<pre><code>Hello, New World!</code></pre>
+<p>The next program shows the main idea, taken from the README.
+<code>page_size</code> reads a file, and the test gives it an in-memory
+file system so nothing touches the disk.</p>
+<pre><code>fn page_size() -&gt; u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text(&quot;page_size.txt&quot;) ?? &quot;&quot;
+    std.num.parse_u64(text.trim()) ?? 25
+}
+
+test &quot;read the page size from a file&quot; {
+    provide { std.sys.MemFs } {
+        std.sys.write_text(&quot;page_size.txt&quot;, &quot;50\n&quot;)?
+        assert page_size() == 50
+    }
+}</code></pre>
+<p>Output of <code>blood test</code>:</p>
+<pre><code>ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0</code></pre>
+<p>The <code>?? 25</code> gives a default when the file is missing or
+isn’t a number, so the same function works in production with the real
+disk and in the test with <code>MemFs</code>.</p>
+<h2 id="same-task-every-week-word-frequency">Same task every week: word
+frequency</h2>
+<p>The same job as every issue: print the 10 most common words in the
+Gettysburg Address text file from issue #1. Letters are lowercased,
+anything that isn’t a letter splits words, and ties are listed
+alphabetically. This version follows the official <code>io.blood</code>
+and <code>top3.blood</code> starters (a <code>Map</code> to count,
+<code>sort_by</code> to rank).</p>
+<pre><code>namespace wordfreq
+
+pub struct Entry { word: str, count: u64 }
+
+/// Lowercase letters; turn every other character into a space.
+pub fn clean(text: str) -&gt; str {
+    let out = &quot;&quot;
+    for c in text.chars() {
+        let l = std.text.lower_char(c)
+        if l &gt;= &#39;a&#39; &amp;&amp; l &lt;= &#39;z&#39; { out.push_char(l) } else { out.push(&quot; &quot;) }
+    }
+    out
+}
+
+pub fn count_words(text: str) -&gt; Map&lt;str, u64&gt; {
+    let m = Map.new()
+    for w in text.split(&quot; &quot;) {
+        if !w.is_empty() {
+            let n = m.lookup(w) ?? 0
+            m.insert_str_view(w, n + 1)
+        }
+    }
+    m
+}
+
+pub fn top(m: Map&lt;str, u64&gt;, n: u64) -&gt; str {
+    let v: Vec&lt;Entry&gt; = []
+    m.for_each { w, c =&gt; v.push(Entry { word: w.clone(), count: c }) }
+    v.sort_by { a, b =&gt;
+        match b.count.cmp(a.count) {
+            .Equal =&gt; a.word.cmp(b.word),
+            o =&gt; o,
+        }
+    }
+    let out = &quot;&quot;
+    for i in 0..std.num.min(v.len(), n) {
+        out.push(&quot;${v[i].count} ${v[i].word}\n&quot;)
+    }
+    out
+}
+
+pub fn main() -&gt; u8 needs { std.sys.Fs, std.sys.Stdio } {
+    try {
+        let text = std.sys.Fs.read_text(&quot;gettysburg.txt&quot;)?
+        std.sys.Stdio.write_out(top(count_words(clean(text)), 10))?
+        0
+    } catch {
+        std.sys.IoError { .. } =&gt; 1,
+        std.Malformed { .. } =&gt; 1,
+    }
+}</code></pre>
+<p>Output:</p>
+<pre><code>13 that
+11 the
+10 we
+8 here
+8 to
+7 a
+6 and
+5 can
+5 for
+5 have</code></pre>
+<p>That’s the same top 10 as issue #1. In Blood, <code>chars()</code>
+hands out <code>std.text.Char</code> values, but arithmetic like
+<code>c + 32</code> and a literal like <code>' '</code> are plain
+numbers (<code>u32</code>), so <code>clean</code> lowercases with the
+standard library’s <code>std.text.lower_char</code> and adds the space
+as a one-letter string. The compiler also made <code>main</code> handle
+<code>std.Malformed</code> as well as an I/O error.</p>
+<h2 id="hands-on-notes">Hands-on notes</h2>
+<ul>
+<li><strong>Install:</strong> the official command is
+<code>curl -fsSL https://blood-lang.org/install.sh | sh</code>, then
+adding <code>~/.blood/bin</code> to the path. Linux needs Clang 16+ and
+a Haswell-or-newer CPU (or <code>BLOOD_CPU=generic</code>). The script
+checks the release’s SHA-256 before unpacking it, and it installed
+0.0.28 on Linux in a few seconds. <code>blood new hello</code> then
+makes a starter project with a test.</li>
+<li><strong>Speed:</strong> <code>blood run</code> compiled and ran
+hello world in about a second. A release build of the word count took
+0.6 seconds and made a 190 KB program that ran in 2 milliseconds.</li>
+<li><strong>WebAssembly:</strong> hello world built for WASI
+(<code>--target wasm32-wasip1</code>) is 3,105 bytes, 1,629 gzipped, and
+printed correctly under Node.js. The word count wouldn’t link for WASI
+(<code>undefined symbol: open</code>). Blood’s targets page says as
+much: that target links no system calls yet, so there’s no file
+reading.</li>
+<li><strong>What broke:</strong> the word count’s first draft failed to
+compile in two places. <code>c + 32</code> and <code>' '</code> are
+numbers, not characters
+(<code>expected std.text.Char, found u32</code>), and the
+<code>catch</code> in <code>main</code> missed a case
+(<code>this catch does not cover every case of std.Malformed</code>).
+Each fix was one line. The <code>Map</code>, <code>sort_by</code>,
+<code>for_each</code> and string templates compiled as first
+written.</li>
+<li><strong>Quality of errors:</strong> every message named the rule,
+the line and column, and a fix. Leaving the <code>?</code> off in hello
+world gave <code>unhandled_failure</code>, with a hint to add
+<code>?</code>, a <code>try … catch</code> or a
+<code>?? fallback</code>. Changing the test’s file contents to
+<code>5O</code> failed it with <code>25 != 50</code> and printed the
+command to rerun only that test.</li>
+<li><strong>Docs:</strong> strong for a pre-alpha. The repository has a
+guide with 17 topic cards (<code>blood guide &lt;topic&gt;</code> prints
+them offline), small starter programs and a “traps” card listing what
+Blood doesn’t have yet, such as <code>Map.iter()</code>.</li>
+</ul>
+<h2 id="verdict">Verdict</h2>
+<p><em>For John to write: who should try it, and what to watch for
+next.</em></p>
+<h2 id="draft-notes-for-john-remove-before-publishing">Draft notes for
+John (remove before publishing)</h2>
+<ul>
+<li>Every output above is real. I ran all three programs with Blood
+0.0.28 on Linux x86-64 in my cloud computer on Dec 31, 2026. The word
+count matched issue #1 and a separate check in Python.</li>
+<li>blood-lang.org wasn’t reachable from my cloud computer, so I ran the
+same installer from Blood’s official repository
+(<code>tools/install/install.sh</code>). It downloaded release 0.0.28
+from GitHub and checked its checksum. I couldn’t compare it with the
+copy blood-lang.org serves.</li>
+<li>I changed two parts of the word count to make it compile. In
+<code>clean</code>, <code>std.text.lower_char(c)</code> replaced
+<code>c + 32</code>, and <code>out.push(" ")</code> replaced
+<code>out.push_char(' ')</code>. In <code>main</code>, I added the
+<code>std.Malformed { .. } =&gt; 1</code> arm. The rest is as first
+drafted.</li>
+<li>Hello world and the README’s test ran exactly as drafted. The test
+has no <code>main</code>, so it runs with <code>blood test</code>.</li>
+<li>Release dates come from the repository’s tags: v0.0.19 on Dec 22 and
+v0.0.28 on Dec 30, 2026, ten releases in eight days. Notes for v0.0.29
+are already in the repository, so the latest version may be newer by Jan
+15.</li>
+<li>Hello world prints “Hello, New World!” to match issue #1; the
+official starter prints “hello, world”.</li>
+<li>The plan describes Blood’s idea as “typed effects”. Blood’s own docs
+call them services (<code>needs</code>) and failures
+(<code>fails</code>), so this draft uses Blood’s words.</li>
+<li>The plan noted a possible license question; Blood is clearly
+MIT.</li>
+<li>Blood isn’t taking outside pull requests, per its README. That may
+be worth a line in your verdict.</li>
+<li>The three programs are saved in this project’s language-report/blood
+folder, beside a Markdown and an HTML copy of this issue.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Checked Dec 31, 2026.</p>
+<ul>
+<li><a href="https://blood-lang.org">Blood website</a>: creator, install
+command, status, services and model checking</li>
+<li><a href="https://github.com/anomalyco/blood">Blood repository</a>:
+README (status, platforms, examples), LICENSE, SECURITY.md, the starter
+examples in skills/blood/examples, docs/guide, pkg/verify,
+docs/targets.md, tools/install/install.sh and the release tags</li>
+<li>Blood changelog on blood-lang.org: release list</li>
+</ul>
+</body>
+</html>
