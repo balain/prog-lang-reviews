@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Hello, New World #1: Dither</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root{color-scheme:light dark}
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{line-height:1.2}
+pre{overflow-x:auto;padding:.8rem 1rem;border-radius:6px;background:rgba(127,127,127,.12);font-size:.9em;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid rgba(127,127,127,.35);padding:.4rem .6rem;text-align:left;vertical-align:top}
+a{color:#2a6fd6}
+</style>
+</head>
+<body>
+<h1 id="hello-new-world-1-dither">Hello, New World #1: Dither</h1>
+<p>Dec 31, 2026 · @John</p>
+<p>Dither is a language for creative coding where one function can run
+on the CPU and also become a GPU shader. This is the first issue of the
+series, planned for Friday, January 8, 2027.</p>
+<h2 id="the-idea">The idea</h2>
+<p>In Dither you write a function once and choose how it runs:
+interpreted on Dither’s own virtual machine for quick changes, compiled
+to C or JavaScript for speed, or turned into a GPU fragment shader with
+a single <code>embed</code> line. For anyone drawing pixels, that means
+the code that paints the screen on the graphics card is ordinary Dither
+you can also call and test on the CPU. Vector and matrix math is part of
+the syntax, and types are inferred.</p>
+<h2 id="fact-box">Fact box</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Fact</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Creator</td>
+<td>Lingdong Huang, Future Sketches Group, MIT Media Lab</td>
+</tr>
+<tr class="even">
+<td>First public</td>
+<td>Repository opened April 20, 2025; first tagged release, v0.0.1,
+August 11, 2025</td>
+</tr>
+<tr class="odd">
+<td>Latest release</td>
+<td>v0.0.4, tagged October 5, 2026; latest code change December 29,
+2026</td>
+</tr>
+<tr class="even">
+<td>License</td>
+<td>None stated: the repository has no license file, and GitHub lists
+none</td>
+</tr>
+<tr class="odd">
+<td>Status</td>
+<td>Under active development; the README says some parts don’t fully
+work yet</td>
+</tr>
+<tr class="even">
+<td>How it runs</td>
+<td>Dither VM (interpreted), or compiled to C or JavaScript; functions
+compile to GLSL fragment shaders; Windows, macOS, Linux and the web</td>
+</tr>
+<tr class="odd">
+<td>Try it</td>
+<td><a href="https://dither-lang.netlify.app/editor">Online editor</a>,
+nothing to install</td>
+</tr>
+<tr class="even">
+<td>Links</td>
+<td><a href="https://dither-lang.netlify.app">Website</a> · <a href="https://dither-doc.netlify.app/">Tutorials</a> · <a href="https://github.com/LingDong-/dither-lang">Repository</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-tour">Code tour</h2>
+<p>Hello world needs one include, because even printing lives in the
+standard library.</p>
+<pre><code>include &quot;std/io&quot;
+
+io.println(&quot;Hello, New World!&quot;);</code></pre>
+<p>Output:</p>
+<pre><code>Hello, New World!</code></pre>
+<p>The next program shows the main idea. <code>color</code> is a normal
+function. The program calls it on the CPU, then hands the same function
+to <code>embed</code>, which returns a complete GLSL shader as a
+string.</p>
+<pre><code>include &quot;std/io&quot;
+include &quot;std/math&quot;
+include &quot;std/frag&quot;
+include &quot;std/win&quot;
+
+// A helper and a pixel color, written as plain Dither functions.
+func wave(x:f32):f32{
+  return math.sin(x * 6.28) * 0.5 + 0.5
+}
+func color(@varying uv:vec[f32,2]):vec[f32,4]{
+  return {wave(uv.x), uv.y, 0.5, 1.0}
+}
+
+// Call it on the CPU like any function.
+io.println(color({0.25, 0.5}))
+
+// Turn the same function into a GPU fragment shader.
+src := embed color as &quot;fragment&quot;
+io.println(src)
+
+// Draw it.
+frag.init(win.init(320, 240, win.CONTEXT_3D))
+shader := frag.program(src)
+while (1){
+  frag.begin(shader)
+  frag.render()
+  frag.end()
+  win.poll()
+}</code></pre>
+<p>Output (the CPU result, then the generated shader):</p>
+<pre><code>{0.9999998211860657,0.5,0.5,1}
+#version 120
+varying vec2 v_uv;
+float wave(float x){
+return ((sin((x*float(6.28)))*float(0.5))+float(0.5));
+
+}
+vec4 color(vec2 uv){
+return vec4(wave(uv.x),uv.y,float(0.5),float(1.0));
+
+}
+void main(){
+gl_FragColor = color(v_uv);
+if (gl_FragColor.a &lt; 0.0) discard;
+}</code></pre>
+<p>Three details stand out. The <code>@varying</code> hint marks
+<code>uv</code> as the per-pixel input, and the CPU compiler ignores it.
+Dither found the <code>wave</code> helper on its own and translated it
+into the shader too. The CPU answer is 0.9999998 rather than 1 because
+6.28 is a little short of 2π.</p>
+<h2 id="same-task-every-week-word-frequency">Same task every week: word
+frequency</h2>
+<p>Every issue runs the same job: read a text file and print its 10 most
+common words. The input is the Gettysburg Address as carved in the
+Lincoln Memorial (271 words). Letters are lowercased, anything that
+isn’t a letter splits words, and ties are listed alphabetically.</p>
+<pre><code>include &quot;std/io&quot;
+include &quot;std/str&quot;
+include &quot;std/list&quot;
+include &quot;std/dict&quot;
+
+// Read the file as raw bytes.
+bytes := io.read_file(&quot;gettysburg.txt&quot;)
+
+// Lowercase letters; turn everything else into a space.
+for (i := 0; i &lt; bytes.length(); i++){
+  b := bytes[i]
+  if (b &gt;= &#39;A&#39; &amp;&amp; b &lt;= &#39;Z&#39;){
+    bytes[i] = (b + 32) as u8
+  }else if (b &lt; &#39;a&#39; || b &gt; &#39;z&#39;){
+    bytes[i] = &#39; &#39; as u8
+  }
+}
+
+// Count every word.
+counts := dict[str,i32]{}
+words := str.decode(bytes, &quot;utf-8&quot;).split(&quot; &quot;)
+for (i := 0; i &lt; words.length(); i++){
+  w := words[i]
+  if (w.length() == 0) continue
+  if (counts.has(w)){
+    counts[w] = counts[w] + 1
+  }else{
+    counts[w] = 1
+  }
+}
+
+// Strings can&#39;t be compared with &lt;, so compare them letter by letter.
+func before(a:str, b:str):i32{
+  n := a.length()
+  n &lt;?= b.length()
+  for (i := 0; i &lt; n; i++){
+    if (a[i] != b[i]) return a[i] &lt; b[i]
+  }
+  return a.length() &lt; b.length()
+}
+
+// Pick the 10 most common; ties go alphabetically.
+ranked := counts.keys()
+for (k := 0; k &lt; 10 &amp;&amp; k &lt; ranked.length(); k++){
+  best := k
+  for (j := k + 1; j &lt; ranked.length(); j++){
+    a := ranked[j]
+    b := ranked[best]
+    if (counts[a] &gt; counts[b] || (counts[a] == counts[b] &amp;&amp; before(a, b))){
+      best = j
+    }
+  }
+  [ranked[k], ranked[best]] = [ranked[best], ranked[k]]
+  io.println(&quot;%{counts[ranked[k]]} %{ranked[k]}&quot;)
+}</code></pre>
+<p>Output:</p>
+<pre><code>13 that
+11 the
+10 we
+8 here
+8 to
+7 a
+6 and
+5 can
+5 for
+5 have</code></pre>
+<p>Dither has no built-in lowercase or string comparison, so the program
+does both by hand. That gave a natural use for <code>&lt;?=</code>,
+Dither’s “keep the smaller” operator, and the tuple swap on the
+second-to-last line.</p>
+<h2 id="hands-on-notes">Hands-on notes</h2>
+<ul>
+<li><strong>Install:</strong> nothing, to try it. The online editor
+compiles in the browser and shows the intermediate code and the
+generated JavaScript beside the output. To run it on Linux, I built
+release v0.0.4 from source: the virtual machine and the four libraries
+these programs use compiled with gcc in seconds, and the compiler front
+end runs on Node.js.</li>
+<li><strong>Three ways to run it:</strong> the word count printed the
+same top 10 on the Dither VM, compiled to C, and in the online editor,
+reading <code>gettysburg.txt</code> straight from disk on the first two.
+The VM run took 0.014 seconds.</li>
+<li><strong>What broke:</strong> comparing two strings with
+<code>&lt;</code>. The compiler refused it before running, with a clear
+message that pointed at the exact spot:
+<code>[typecheck error] &#39;&lt;&#39; operator cannot be used on str at file &quot;CURRENT&quot; line 39 column 61</code>.
+Separately, v0.0.4’s JavaScript target stopped inside
+<code>before</code> with
+<code>TypeError: _$o_a.charCodeAt is not a function</code> under
+Node.js. The newer code in the repository (December 29) runs the same
+program correctly.</li>
+<li><strong>Gaps in the standard library:</strong> the string library
+has no lowercase or compare function. The list library’s
+<code>sort</code> only takes a number to sort by. On the native build it
+uses C’s <code>qsort</code>, which doesn’t keep tied items in order, so
+ties can come out differently on the web and native. The word count
+ranks by hand to avoid that.</li>
+<li><strong>Files in the online editor:</strong>
+<code>io.read_file</code> fetches a web address there, so to run the
+word count in the editor, swap the file name for a URL or a
+<code>data:</code> URL holding the text.</li>
+<li><strong>Docs:</strong> the one-page syntax guide built into the
+editor covered everything these programs needed.</li>
+</ul>
+<h2 id="verdict">Verdict</h2>
+<p><em>For John to write: who should try it, and what to watch for
+next.</em></p>
+<h2 id="draft-notes-for-john-remove-before-publishing">Draft notes for
+John (remove before publishing)</h2>
+<ul>
+<li>Every output above is real. I ran all three programs in Dither’s
+official online editor on Dec 31, 2026, and ran hello world and the word
+count again with release v0.0.4 built in my cloud computer. The word
+count matched a separate check in Python.</li>
+<li>In the online editor the word count needed the text passed as a
+<code>data:</code> URL, because the editor can’t read a local file. The
+v0.0.4 runs read <code>gettysburg.txt</code> exactly as the code
+shows.</li>
+<li>I built v0.0.4 from its official repository at the v0.0.4 tag, not
+from the prebuilt download, because GitHub’s releases page wasn’t
+reachable from my cloud computer. I built only the virtual machine and
+the four libraries these programs need, so the shader sample wasn’t run
+there.</li>
+<li>The shader window stayed blank in my headless browser, though the
+CPU line and the shader text printed. It’s worth a look on your
+Mac.</li>
+<li>Hello world prints “Hello, New World!” to match the series name.
+That was my choice, not the plan’s.</li>
+<li>The input text is saved as gettysburg.txt in this project’s
+language-report folder, so every issue can use the same file. The three
+Dither programs are saved beside it.</li>
+<li>The missing license may be worth a line in your verdict.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Checked Dec 31, 2026.</p>
+<ul>
+<li><a href="https://dither-lang.netlify.app">Dither website</a>:
+creator, platforms, links</li>
+<li><a href="https://github.com/LingDong-/dither-lang">Dither repository
+README and SYNTAX.md</a>: status, build targets, syntax; GitHub data for
+dates, tags and license</li>
+<li><a href="https://dither-doc.netlify.app/design">The Design of
+Dither</a>: <code>embed</code>, types, collections</li>
+<li><a href="https://dither-lang.netlify.app/editor">Dither online
+editor</a>: where every sample ran</li>
+<li><a href="https://www.nps.gov/linc/learn/historyculture/gettysburgaddress.htm">Gettysburg
+Address, National Park Service</a>: the input text</li>
+</ul>
+</body>
+</html>
