@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hello, New World</title>
+    <link>https://johndlewis.com/</link>
+    <atom:link href="https://johndlewis.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Every Friday in 2027, one new or little-known programming language, and the one thing it lets you do that your usual language doesn't. By John D. Lewis.</description>
+    <language>en-us</language>
+    <item>
+      <title>Hello, New World #1: Dither</title>
+      <link>https://johndlewis.com/dither.html</link>
+      <guid isPermaLink="true">https://johndlewis.com/dither.html</guid>
+      <pubDate>Fri, 08 Jan 2027 09:00:00 -0500</pubDate>
+      <description>A language for creative coding where one function can run on the CPU and also become a GPU shader.</description>
+    </item>
+  </channel>
+</rss>

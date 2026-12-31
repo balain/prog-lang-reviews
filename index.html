@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, New World · John D. Lewis</title>
+  <meta name="description" content="Hello, New World: a new programming language every Friday in 2027, and what it lets you do that your usual language doesn't.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="Hello, New World" href="feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a6fd6'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the latest issue</a>
+
+<header class="masthead">
+  <p class="kicker">A weekly programming language report · 2027</p>
+  <h1><span class="hello">Hello, New World</span><span class="cursor" aria-hidden="true"></span></h1>
+  <p class="tagline">Every Friday, one new or little-known programming language, and the one thing it lets you do that your usual language doesn&rsquo;t.</p>
+  <p class="byline">By <strong>John D. Lewis</strong> · Program manager, technologist, and volunteer leader.</p>
+</header>
+
+<main id="main">
+
+  <section aria-labelledby="latest-heading">
+    <h2 id="latest-heading">Latest issue</h2>
+    <article class="issue-card">
+      <p class="issue-meta">Issue #1 · <time datetime="2027-01-08">Friday, January 8, 2027</time></p>
+      <h3><a href="dither.html">Dither</a></h3>
+      <p>A language for creative coding where one function can run on the CPU and also become a GPU shader. Write it once, then run it on Dither&rsquo;s own virtual machine, compile it to C or JavaScript, or turn it into a fragment shader with a single <code>embed</code> line.</p>
+      <ul class="facts" aria-label="Quick facts">
+        <li>By Lingdong Huang, MIT Media Lab</li>
+        <li>v0.0.4</li>
+        <li>Try it in the browser</li>
+      </ul>
+      <p class="read-more">Read the issue &rarr;</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="archive-heading">
+    <h2 id="archive-heading">Archive</h2>
+    <fieldset class="filters" id="filters" hidden>
+      <legend>Show issues by main idea</legend>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="graphics" aria-pressed="false">Graphics and shaders</button>
+    </fieldset>
+    <ol class="archive" id="archive" reversed>
+      <li data-idea="graphics">
+        <span class="num">#1 · <time datetime="2027-01-08">Jan 8</time></span>
+        <a class="title" href="dither.html">Dither</a>
+        <p class="idea">Creative coding that runs interpreted, compiled or as shaders</p>
+      </li>
+    </ol>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="next-heading">
+    <h2 id="next-heading">Coming next</h2>
+    <ol class="next">
+      <li><time datetime="2027-01-15">Jan 15</time><span><span class="lang">Blood</span> · typed effects and model checking in a systems language</span></li>
+      <li><time datetime="2027-01-22">Jan 22</time><span><span class="lang">Uiua</span> · tacit array programming</span></li>
+      <li><time datetime="2027-01-29">Jan 29</time><span><span class="lang">Zena</span> · a TypeScript-like language made for WebAssembly GC</span></li>
+    </ol>
+    <p class="note">The lineup can change if a language won&rsquo;t run when its week comes.</p>
+    <p><a class="rss" href="feed.xml"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8h-2.2A5.8 5.8 0 0 0 1 9.2zM1 2.5A12.5 12.5 0 0 1 13.5 15h-2.2A10.3 10.3 0 0 0 1 4.7z" fill="currentColor"/></svg>Follow by RSS</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2027 John D. Lewis · A new issue every Friday, January 8 to December 31, 2027.</p>
+</footer>
+
+<script>
+// Archive filter. Without JavaScript the full list simply shows.
+(function () {
+  var filters = document.getElementById('filters');
+  var items = document.querySelectorAll('#archive li');
+  var count = document.getElementById('count');
+  var buttons = filters.querySelectorAll('button');
+  filters.hidden = false;
+  function show(idea) {
+    var shown = 0;
+    items.forEach(function (li) {
+      var match = idea === 'all' || li.dataset.idea === idea;
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === idea));
+    });
+    count.textContent = shown === 1 ? '1 issue' : shown + ' issues';
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.filter); });
+  });
+  show('all');
+})();
+</script>
+</body>
+</html>
